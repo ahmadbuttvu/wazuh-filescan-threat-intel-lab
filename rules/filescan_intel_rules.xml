@@ -1,0 +1,38 @@
+<group name="filescan,threat_intelligence,">
+
+  <!-- Wazuh FIM hash detection -->
+  <rule id="110100" level="12">
+    <if_group>syscheck</if_group>
+    <list field="syscheck.sha256_after" lookup="match_key">etc/lists/filescan/filescan-hashes</list>
+    <description>Filescan malicious SHA-256 detected: $(syscheck.sha256_after)</description>
+    <group>filescan_ioc,malware,hash_ioc,</group>
+  </rule>
+
+  <rule id="110101" level="12">
+    <if_group>syscheck</if_group>
+    <list field="syscheck.sha1_after" lookup="match_key">etc/lists/filescan/filescan-hashes</list>
+    <description>Filescan malicious SHA-1 detected: $(syscheck.sha1_after)</description>
+    <group>filescan_ioc,malware,hash_ioc,</group>
+  </rule>
+
+  <rule id="110102" level="12">
+    <if_group>syscheck</if_group>
+    <list field="syscheck.md5_after" lookup="match_key">etc/lists/filescan/filescan-hashes</list>
+    <description>Filescan malicious MD5 detected: $(syscheck.md5_after)</description>
+    <group>filescan_ioc,malware,hash_ioc,</group>
+  </rule>
+
+  <!-- Generic hash fields -->
+  <rule id="110103" level="12">
+    <list field="sha256" lookup="match_key">etc/lists/filescan/filescan-hashes</list>
+    <description>Filescan malicious SHA-256 detected: $(sha256)</description>
+    <group>filescan_ioc,malware,hash_ioc,</group>
+  </rule>
+
+  <rule id="110104" level="12">
+    <list field="sha1" lookup="match_key">etc/lists/filescan/filescan-hashes</list>
+    <description>Filescan malicious SHA-1 detected: $(sha1)</description>
+    <group>filescan_ioc,malware,hash_ioc,</group>
+  </rule>
+
+</group>
