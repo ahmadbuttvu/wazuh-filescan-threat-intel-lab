@@ -1,0 +1,13 @@
+<!-- Filescan.io JSON Log Location (ossec.conf) -->
+<localfile>
+  <location>/var/log/filescan.log</location>
+  <log_format>json</log_format>
+</localfile>
+
+<!-- Filescan CDB Lists under <ruleset> (ossec.conf) -->
+<list>etc/lists/filescan/filescan-hashes</list>
+<list>etc/lists/filescan/filescan-special-hashes</list>
+<list>etc/lists/filescan/filescan-ips</list>
+<list>etc/lists/filescan/filescan-domains</list>
+<list>etc/lists/filescan/filescan-urls</list>
+<list>etc/lists/filescan/filescan-emails</list>
